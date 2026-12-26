@@ -2,7 +2,7 @@
 class WPForms_Views_Lite_Support {
 
 	function __construct() {
-		add_action( 'admin_menu', array( $this, 'add_page' ) );
+		add_action( 'admin_menu', array( $this, 'add_page' ), 20 ); // After Get Pro, so that Help is last.
 		if ( isset( $_GET['page'] ) && ( $_GET['page'] == 'wpforms-views-help' ) ) {
 			add_filter( 'wpforms_admin_header', '__return_false' );
 			add_filter( 'wpforms_admin_flyoutmenu', '__return_false' );

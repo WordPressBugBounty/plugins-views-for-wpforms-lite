@@ -1,8 +1,20 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class WPForms_Views_Upgrade_to_Pro_Page {
+
+	/**
+	 * Version of the page's CSS and JS, change it when they are edited.
+	 */
+	const ASSETS_VERSION = '3.5';
+
+	private $hook = '';
 
 	function __construct() {
 		add_action( 'admin_menu', array( $this, 'add_page' ) );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 		if ( isset( $_GET['page'] ) && ( $_GET['page'] == 'wpforms-views-get-pro' ) ) {
 			add_filter( 'wpforms_admin_header', '__return_false' );
 			add_filter( 'wpforms_admin_flyoutmenu', '__return_false' );
@@ -11,483 +23,268 @@ class WPForms_Views_Upgrade_to_Pro_Page {
 	}
 
 	function add_page() {
-		add_submenu_page(
+		$this->hook = add_submenu_page(
 			'edit.php?post_type=wpforms-views',
-			__( 'Get Pro', 'textdomain' ),
-			__( '<strong style="color: #FCB214;">Get Pro</strong>', 'textdomain' ),
+			__( 'Get Pro', 'views-for-wpforms-lite' ),
+			'<strong style="color: #FCB214;">' . esc_html__( 'Get Pro', 'views-for-wpforms-lite' ) . '</strong>',
 			'manage_options',
 			'wpforms-views-get-pro',
 			array( $this, 'upgrade_to_pro_page' )
 		);
 	}
 
+	function enqueue_assets( $hook ) {
+		if ( ! $this->hook || $hook !== $this->hook ) {
+			return;
+		}
+		wp_enqueue_style( 'wpf-views-get-pro', WPFORMS_VIEWS_URL_LITE . '/assets/css/get-pro.css', array( 'dashicons' ), self::ASSETS_VERSION );
+		wp_enqueue_script( 'wpf-views-get-pro', WPFORMS_VIEWS_URL_LITE . '/assets/js/get-pro.js', array(), self::ASSETS_VERSION, true );
+	}
+
+	/**
+	 * Add campaign parameters to a link.
+	 *
+	 * @param string $url     Address.
+	 * @param string $content Place of the link on the page, to compare which links are used.
+	 * @return string
+	 */
+	private function link( $url, $content ) {
+		return add_query_arg(
+			array(
+				'utm_source'   => 'wordpress-plugin-dashboard',
+				'utm_medium'   => 'wpforms-views-upgrade-page',
+				'utm_campaign' => 'wpforms-views-lite-version',
+				'utm_content'  => $content,
+			),
+			$url
+		);
+	}
+
+	private function pricing_link( $content ) {
+		return $this->link( 'https://formviewswp.com/pricing/', $content );
+	}
+
+	/**
+	 * Plans, from the smallest to the largest. Each one includes the features of the plans before it.
+	 */
+	private function get_plans() {
+		return array(
+			1 => __( 'Personal', 'views-for-wpforms-lite' ),
+			2 => __( 'Professional', 'views-for-wpforms-lite' ),
+			3 => __( 'Developer', 'views-for-wpforms-lite' ),
+		);
+	}
+
+	private function get_goals() {
+		$demo = 'https://demo.formviewswp.com/views-demos/';
+
+		return array(
+			'directory'    => array(
+				'title' => __( 'Build a searchable directory', 'views-for-wpforms-lite' ),
+				'text'  => __( 'Show entries as cards with a search form and filters, and give each one its own profile page. Good for members, staff, businesses and listings.', 'views-for-wpforms-lite' ),
+				'alt'   => __( 'Member directory with photos, a search form and filters', 'views-for-wpforms-lite' ),
+				'plan'  => 3,
+				'demo'  => $demo . 'member-directory/',
+			),
+			'edit'         => array(
+				'title' => __( 'Let people update their own entry', 'views-for-wpforms-lite' ),
+				'text'  => __( 'Your form opens filled with their entry, and saving it updates that entry. Logged-in users edit from the View. Everyone else can get a secure link by email, with no account needed.', 'views-for-wpforms-lite' ),
+				'alt'   => __( 'Page where a visitor requests an email link to edit their entry', 'views-for-wpforms-lite' ),
+				'plan'  => 3,
+				'demo'  => 'https://demo.formviewswp.com/try-editing-wpforms-entries/',
+			),
+			'live-filters' => array(
+				'title' => __( 'Let visitors filter entries', 'views-for-wpforms-lite' ),
+				'text'  => __( 'Put checkboxes, dropdowns, range sliders and star ratings beside your entries. Results update as visitors change them, without reloading the page.', 'views-for-wpforms-lite' ),
+				'alt'   => __( 'Rental listings filtered by property type, rent and bedrooms', 'views-for-wpforms-lite' ),
+				'plan'  => 2,
+				'demo'  => $demo . 'live-filters/',
+			),
+			'calendar'     => array(
+				'title' => __( 'Show entries on a calendar', 'views-for-wpforms-lite' ),
+				'text'  => __( 'Any form with a date field can fill a month, week, day or list calendar. Use it for events, class schedules, bookings or staff leave.', 'views-for-wpforms-lite' ),
+				'alt'   => __( 'Monthly calendar with events in different colors', 'views-for-wpforms-lite' ),
+				'plan'  => 3,
+				'demo'  => $demo . 'event-calendar/',
+			),
+			'bulk-actions' => array(
+				'title' => __( 'Process many entries at once', 'views-for-wpforms-lite' ),
+				'text'  => __( 'Your team selects entries on the page and edits, approves or deletes them together, without opening the WordPress admin.', 'views-for-wpforms-lite' ),
+				'alt'   => __( 'Table of orders with several rows selected for bulk editing', 'views-for-wpforms-lite' ),
+				'plan'  => 3,
+				'demo'  => $demo . 'bulk-editing/',
+			),
+			'datatable'    => array(
+				'title' => __( 'Export entries to Excel, CSV or PDF', 'views-for-wpforms-lite' ),
+				'text'  => __( 'DataTables sort and search instantly, and add buttons to print, copy or download the entries on the page.', 'views-for-wpforms-lite' ),
+				'alt'   => __( 'Student table with copy, CSV, Excel, PDF and print buttons', 'views-for-wpforms-lite' ),
+				'plan'  => 3,
+				'demo'  => 'https://demo.formviewswp.com/datatable-view/',
+			),
+		);
+	}
+
+	/**
+	 * Features of the plan finder: name, smallest plan which includes it, and its documentation.
+	 */
+	private function get_features() {
+		$docs = 'https://formviewswp.com/docs/';
+
+		return array(
+			array( __( 'List View with cards in columns', 'views-for-wpforms-lite' ), 1, 'https://demo.formviewswp.com/user-profiles/' ),
+			array( __( 'Search form', 'views-for-wpforms-lite' ), 1, $docs . 'how-to-configure-the-search-form/' ),
+			array( __( 'Filter and sort by any field', 'views-for-wpforms-lite' ), 1, $docs . 'how-to-filter-wpforms-entries-using-merge-tags/' ),
+			array( __( 'Show users only their own entries', 'views-for-wpforms-lite' ), 1, 'https://formviewswp.com/how-to-display-only-user-submitted-entries-in-wpforms/' ),
+			array( __( '25+ themes and design settings', 'views-for-wpforms-lite' ), 1, $docs . 'how-to-design-style-your-wpforms-view/' ),
+			array( __( 'Live Filters', 'views-for-wpforms-lite' ), 2, $docs . 'how-to-add-live-filters-to-wpforms-views/', true ),
+			array( __( 'Approve entries before they show, one by one or in bulk', 'views-for-wpforms-lite' ), 2, 'https://formviewswp.com/how-to-display-only-approved-wpforms-entries-using-views-for-wpforms/' ),
+			array( __( 'Totals and averages', 'views-for-wpforms-lite' ), 2, $docs . 'how-to-display-wpforms-field-calculations/' ),
+			array( __( 'Google Maps', 'views-for-wpforms-lite' ), 2, $docs . 'how-to-use-google-maps-addon-to-display-maps-in-view/' ),
+			array( __( 'Edit entries from your site', 'views-for-wpforms-lite' ), 3, 'https://formviewswp.com/how-to-edit-wpforms-entries-from-site-frontend/' ),
+			array( __( 'Magic Links to edit without an account', 'views-for-wpforms-lite' ), 3, $docs . 'wpforms-magic-links-edit-entries-without-login/', true ),
+			array( __( 'Inline edit and bulk edit', 'views-for-wpforms-lite' ), 3, $docs . 'how-to-bulk-edit-wpforms-entries-from-frontend/', true ),
+			array( __( 'Delete entries from your site', 'views-for-wpforms-lite' ), 3, $docs . 'how-to-allow-users-to-delete-wpforms-entries-from-frontend/' ),
+			array( __( 'Calendar View', 'views-for-wpforms-lite' ), 3, $docs . 'how-to-create-calendar-view-of-wpforms-entries/', true ),
+			array( __( 'DataTables with Excel, CSV and PDF export', 'views-for-wpforms-lite' ), 3, $docs . 'how-to-create-a-datatable-view-of-wpforms-entries-in-frontend/' ),
+			array( __( 'A detail page for each entry', 'views-for-wpforms-lite' ), 3, $docs . 'how-to-display-entry-details-on-single-page/' ),
+		);
+	}
+
 	function upgrade_to_pro_page() {
+		$plans  = $this->get_plans();
+		$goals  = $this->get_goals();
+		$images = WPFORMS_VIEWS_URL_LITE . '/assets/images/';
 		?>
-		<style>
-		#wpforms-views-upgrade-section {
-	margin: 32px;
-	font-size: 1rem;
-}
-#wpforms-views-upgrade-section h2 {
-	font-size: 1.88em;
-	line-height: 2.5rem;
-	margin-bottom: 1.2rem;
-}
-.wpforms-views-heading-highlight {
-	color: #cd631d;
-	font-weight: 600;
-}
-.wpforms-views-pro-benefits li {
-	list-style: none !important;
-	position: relative;
-	padding-left: 1.2533333333rem;
-	height: 30px;
-}
-.wpforms-views-pro-benefits span {
-	line-height: 30px;
-}
-.wpforms-views-pro-benefits .dashicons-yes {
-	color: green;
-	font-size: 32px;
-}
-.wpforms-views-pro-benefits__title {
-	font-weight: 600;
-	padding-left: 10px;
-}
-.wpforms-views-pro-benefits__description:before {
-	content: '– ';
-}
-a.wpforms-views-upsell {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	box-sizing: border-box;
-	min-height: 48px;
-	padding: 8px 1em;
-	font-size: 16px;
-	line-height: 1.5;
-	font-family: Arial, sans-serif;
-	color: #ffffff;
-	border-radius: 4px;
-	box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.2);
-	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
-	text-decoration: none;
-	background-color: #ff9800;
-	width: 400px;
-}
-.wpforms-views-pro-features {
-	display: flex;
-	flex-wrap: wrap;
-	margin-left: -20px;
-	margin-right: -20px;
-}
-.wpforms-views-pro-feature-cont {
-	padding: 0px 25px;
-	float: left;
-	width: 20%;
-	margin-bottom: 50px;
-	position: relative;
-}
-.wpforms-views-pro-feature {
-	background-color: #fff;
-	border: 1px solid #ddd;
-	border-radius: 0px;
-	margin: 0;
-	padding: 10px;
-	border-bottom: 0px;
-}
-.wpforms-views-pro-feature h5 {
-	text-align: center;
-	font-size: 16px;
-	margin-bottom: 10px;
-}
-.wpforms-views-pro-feature p {
-	text-align: center;
-	font-size: 14px;
-}
-.wpforms-views-pro-feature p.icon {
-	text-align: center;
-	color: #0073e6;
-	background-color: transparent;
-}
-.wpforms-views-pro-feature-cont .actions {
-	align-items: center;
-	background-color: #f7f7f7;
-	border: 1px solid #ddd;
-	padding: 20px;
-	position: relative;
-	text-align: center;
-}
-.wpforms-views-pro-feature-cont .actions a {
-	background: none;
-	border: 1px solid #ddd;
-	border-radius: 3px;
-	box-shadow: none;
-	font-weight: 600;
-	width: 140px;
-	text-align: center;
-	padding: 8px 12px;
-	color: #000;
-	text-decoration: none;
-	font-size: 14px;
-}
-.wpforms-views-pro-feature-cont .license {
-	position: absolute;
-	right: 26px;
-	top: 3px;
-}
-.wpforms-views-pro-feature-cont .license-label {
-	font-size: 11px;
-	/* border: 1px solid #ccc; */
-	background: #4caf50;
-	color: #fff;
-	padding: 7px;
-}
-.wpforms-views-pro-feature-cont .license-label.developer {
-	background: #ff9800;
-}
-.wpforms-views-pro-feature-cont .license-label.professional {
-	background: #00bcd4;
-}
-.wpforms-footer-promotion,#wpforms-flyout {
-	display: none !important;
-}
+		<div class="wrap wpfv-pro">
+			<header class="wpfv-pro-header">
+				<img src="<?php echo esc_url( $images . 'logo.png' ); ?>" alt="WP FormViews" width="190" height="38">
+				<a class="wpfv-pro-button" href="<?php echo esc_url( $this->pricing_link( 'header' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'See plans and pricing', 'views-for-wpforms-lite' ); ?></a>
+			</header>
+			<hr class="wp-header-end">
 
+			<h1><?php esc_html_e( 'What should people do with your WPForms entries?', 'views-for-wpforms-lite' ); ?></h1>
+			<p class="wpfv-pro-lead"><?php esc_html_e( 'Views for WPForms Lite shows entries in a table. Pro lets people search, edit, approve and export them too. Pick a goal to see how it looks.', 'views-for-wpforms-lite' ); ?></p>
 
-
-.view-pricing {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-}
-
-.view-pricing .pricing-heading {
-  font-size: 3em;
-  margin-bottom: 20px;
-  color: #333;
-}
-
-.view-pricing .pricing-table {
-	display: flex;
-	justify-content: center;
-	/* align-items: center; */
-	flex-wrap: wrap;
-	gap: 20px;
-	padding-top: 60px;
-}
-
-.view-pricing .pricing-plan {
-  background-color: #fff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 20px;
-  text-align: center;
-  width: 250px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s;
-}
-
-.view-pricing .pricing-plan:hover {
-  transform: translateY(-10px);
-}
-
-.view-pricing .plan-title {
-  font-size: 1.8em;
-  margin-bottom: 10px;
-  color: #333;
-}
-
-.view-pricing .plan-price {
-  font-size: 2em;
-  margin: 10px 0;
-  color: #007BFF;
-}
-
-.view-pricing .plan-features {
-  list-style: none;
-  padding: 0;
-  margin: 20px 0;
-}
-
-.view-pricing .plan-features li {
- margin: 10px 0;
-	font-size: 1.1em;
-	text-align: left;
-	border-bottom: 1px solid #f2f2f2;
-}
-
-.view-pricing .plan-button {
-  background-color: #007BFF;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 1em;
-  transition: background-color 0.3s;
-}
-
-.view-pricing .plan-button:hover {
-  background-color: #0056b3;
-}
-
-		</style>
-
-		<div id="wpforms-views-upgrade-section">
-			<h2><span class="wpforms-views-heading-highlight">Views for WPForms Pro</span>, take your Views to next level!</h2>
-			<ul class="wpforms-views-pro-benefits ">
-					<li class="wpforms-views-pro-benefits__item">
-						<span class="dashicons dashicons-yes"></span>
-						<span class="wpforms-views-pro-benefits__title">Edit Entries</span>
-						<span class="wpforms-views-pro-benefits__description">allow users to edit wpforms entries from site frontend.</span>
-					</li>
-					<li class="wpforms-views-pro-benefits__item">
-						<span class="dashicons dashicons-yes"></span>
-						<span class="wpforms-views-pro-benefits__title">Filter & Sorting</span>
-						<span class="wpforms-views-pro-benefits__description">filter & sort view by form field values.</span>
-					</li>
-					<li class="wpforms-views-pro-benefits__item">
-						<span class="dashicons dashicons-yes"></span>
-						<span class="wpforms-views-pro-benefits__title">List & DataTable View</span>
-						<span class="wpforms-views-pro-benefits__description">display entries in List View or DataTable View.</span>
-					</li>
-					<li class="wpforms-views-pro-benefits__item">
-						<span class="dashicons dashicons-yes"></span>
-						<span class="wpforms-views-pro-benefits__title">Single Entry View</span>
-						<span class="wpforms-views-pro-benefits__description">display Entry details on single page.</span>
-					</li>
-					<li class="wpforms-views-pro-benefits__item">
-						<span class="dashicons dashicons-yes"></span>
-						<span class="wpforms-views-pro-benefits__title">Search</span>
-						<span class="wpforms-views-pro-benefits__description">allow users to search data in view.</span>
-					</li>
-					<li class="wpforms-views-pro-benefits__item">
-						<span class="dashicons dashicons-yes"></span>
-						<span class="wpforms-views-pro-benefits__title">Logged In User Entries</span>
-						<span class="wpforms-views-pro-benefits__description">display only those entries which are submitted by logged in user.</span>
-					</li>
-					<li class="wpforms-views-pro-benefits__item">
-						<span class="dashicons dashicons-yes"></span>
-						<span class="wpforms-views-pro-benefits__title">Premium Support</span>
-						<span class="wpforms-views-pro-benefits__description">access to premium support.</span>
-					</li>
-				</ul>
-			<br/>
-			<h3>Features:</h3>
-			<br/>
-			<div class="wpforms-views-pro-features ">
-				<div class="wpforms-views-pro-feature-cont">
-					<div class="wpforms-views-pro-feature">
-						<div class="license">
-							<span class="license-label developer">Developer</span>
-						</div>
-						<p class="icon"><i class="fa fa-table fa-2x" > </i></p>
-						<h5 class="feature-name">List & DataTable View</h5>
-						<p class="feature-desc">Flexibility to display data in either table, list or datatable view.</p>
-					</div>
-
-					<div class="actions">
-						<div class="action-button">
-							<a href="https://formviewswp.com/docs/how-to-create-a-datatable-view-of-wpforms-entries-in-frontend/?utm_source=wordpress-plugin-dashboard&utm_medium=wpforms-views-upgrade-page&utm_campaign=wpforms-views-lite-version" target="_blank" class="">Learn more</a>
-						</div>
-					</div>
+			<div class="wpfv-pro-goals">
+				<div class="wpfv-pro-tabs" role="tablist" aria-orientation="vertical" aria-label="<?php esc_attr_e( 'Goals', 'views-for-wpforms-lite' ); ?>">
+					<?php foreach ( $goals as $id => $goal ) : ?>
+						<button type="button" role="tab" id="wpfv-tab-<?php echo esc_attr( $id ); ?>" aria-controls="wpfv-goal-<?php echo esc_attr( $id ); ?>" aria-selected="<?php echo 'directory' === $id ? 'true' : 'false'; ?>"<?php echo 'directory' === $id ? '' : ' tabindex="-1"'; ?>><?php echo esc_html( $goal['title'] ); ?></button>
+					<?php endforeach; ?>
 				</div>
-				<div class="wpforms-views-pro-feature-cont">
-					<div class="wpforms-views-pro-feature">
-					<div class="license">
-							<span class="license-label developer">Developer</span>
-						</div>
-						<p class="icon"><i class="fa fa-edit fa-2x" > </i></p>
-						<h5 class="feature-name">Edit Entries</h5>
-						<p class="feature-desc">Allow users to Edit their submitted Entries from site frontend.</p>
-					</div>
-
-					<div class="actions">
-						<div class="action-button">
-							<a href="https://formviewswp.com/how-to-edit-wpforms-entries-from-site-frontend/?utm_source=wordpress-plugin-dashboard&utm_medium=wpforms-views-upgrade-page&utm_campaign=wpforms-views-lite-version" target="_blank" class="">Learn more</a>
-						</div>
-					</div>
-				</div>
-												<div class="wpforms-views-pro-feature-cont">
-					<div class="wpforms-views-pro-feature">
-					<div class="license">
-							<span class="license-label developer">Developer</span>
-						</div>
-						<p class="icon"><i class="fa fa-file fa-2x"> </i></p>
-						<h5 class="feature-name">Single Entry View</h5>
-						<p class="feature-desc">Display only important data in View and all other data in separate page.</p>
-					</div>
-
-					<div class="actions">
-						<div class="action-button">
-							<a href="https://formviewswp.com/docs/how-to-display-entry-details-on-single-page/?utm_source=wordpress-plugin-dashboard&utm_medium=wpforms-views-upgrade-page&utm_campaign=wpforms-views-lite-version" target="_blank" class="">Learn more</a>
+				<?php foreach ( $goals as $id => $goal ) : ?>
+					<div class="wpfv-pro-goal" role="tabpanel" id="wpfv-goal-<?php echo esc_attr( $id ); ?>" aria-labelledby="wpfv-tab-<?php echo esc_attr( $id ); ?>"<?php echo 'directory' === $id ? '' : ' hidden'; ?>>
+						<img src="<?php echo esc_url( $images . 'get-pro/' . $id . '.webp?ver=' . self::ASSETS_VERSION ); ?>" alt="<?php echo esc_attr( $goal['alt'] ); ?>" loading="lazy">
+						<div class="wpfv-pro-goal-text">
+							<p><?php echo esc_html( $goal['text'] ); ?></p>
+							<div class="wpfv-pro-goal-actions">
+								<a class="wpfv-pro-button" href="<?php echo esc_url( $this->pricing_link( 'goal-' . $id ) ); ?>" target="_blank" rel="noopener">
+									<?php
+									/* translators: %s - Plan name. */
+									echo esc_html( sprintf( __( 'Get the %s plan', 'views-for-wpforms-lite' ), $plans[ $goal['plan'] ] ) );
+									?>
+								</a>
+								<a class="wpfv-pro-button is-secondary" href="<?php echo esc_url( $this->link( $goal['demo'], 'demo-' . $id ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Try the live demo', 'views-for-wpforms-lite' ); ?></a>
+							</div>
 						</div>
 					</div>
-				</div>
-				<div class="wpforms-views-pro-feature-cont">
-					<div class="wpforms-views-pro-feature">
-					<div class="license">
-							<span class="license-label developer">Developer</span>
-						</div>
-						<p class="icon"><i class="fa fa-file fa-2x"> </i></p>
-						<h5 class="feature-name">Delete Entries</h5>
-						<p class="feature-desc">Allow users to delete entries from site frontend.</p>
-					</div>
-
-					<div class="actions">
-						<div class="action-button">
-							<a href="https://formviewswp.com/docs/how-to-allow-users-to-delete-wpforms-entries-from-frontend/?utm_source=wordpress-plugin-dashboard&utm_medium=wpforms-views-upgrade-page&utm_campaign=wpforms-views-lite-version" target="_blank" class="">Learn more</a>
-						</div>
-					</div>
-				</div>
-				<div class="wpforms-views-pro-feature-cont">
-					<div class="wpforms-views-pro-feature">
-					<div class="license">
-							<span class="license-label professional">Professional</span>
-						</div>
-						<p class="icon"><i class="fa fa-sort fa-2x"> </i></p>
-						<h5 class="feature-name">Calculations</h5>
-						<p class="feature-desc">Display Entries table column sum or average in the footer of the view.</p>
-					</div>
-
-					<div class="actions">
-						<div class="action-button">
-							<a href="https://formviewswp.com/docs/how-to-display-wpforms-field-calculations/?utm_source=wordpress-plugin-dashboard&utm_medium=wpforms-views-upgrade-page&utm_campaign=wpforms-views-lite-version" target="_blank" class="">Learn more</a>
-						</div>
-					</div>
-				</div>
-				<div class="wpforms-views-pro-feature-cont">
-					<div class="wpforms-views-pro-feature">
-					<div class="license">
-							<span class="license-label professional">Professional</span>
-						</div>
-						<p class="icon"><i class="fa fa-check-circle fa-2x"> </i></p>
-						<h5 class="feature-name">Approve Entries</h5>
-						<p class="feature-desc">Admin can display all Entries in View or only those Entries which are aprroved.</p>
-					</div>
-
-					<div class="actions">
-						<div class="action-button">
-							<a href="https://formviewswp.com/how-to-display-only-approved-wpforms-entries-using-views-for-wpforms/?utm_source=wordpress-plugin-dashboard&utm_medium=wpforms-views-upgrade-page&utm_campaign=wpforms-views-lite-version" target="_blank" class="">Learn more</a>
-						</div>
-					</div>
-				</div>
-								<div class="wpforms-views-pro-feature-cont">
-					<div class="wpforms-views-pro-feature">
-					<div class="license">
-							<span class="license-label professional">Professional</span>
-						</div>
-						<p class="icon"><i class="fa fa-map-pin fa-2x"> </i></p>
-						<h5 class="feature-name">Google Maps</h5>
-						<p class="feature-desc">Display Entries data as markers on google maps integrating with WPForms Geolocation addon</p>
-					</div>
-
-					<div class="actions">
-						<div class="action-button">
-							<a href="https://formviewswp.com/docs/how-to-use-google-maps-addon-to-display-maps-in-view//?utm_source=wordpress-plugin-dashboard&utm_medium=wpforms-views-upgrade-page&utm_campaign=wpforms-views-lite-version" target="_blank" class="">Learn more</a>
-						</div>
-					</div>
-				</div>
-				<div class="wpforms-views-pro-feature-cont">
-					<div class="wpforms-views-pro-feature">
-					<div class="license">
-							<span class="license-label">Personal</span>
-						</div>
-						<p class="icon"><i class="fa fa-filter fa-2x"> </i></p>
-						<h5 class="feature-name">Advanced Filtering</h5>
-						<p class="feature-desc">Filter data by any field/fields to show only submissions which meet the set criteria.</p>
-					</div>
-
-					<div class="actions">
-						<div class="action-button">
-							<a href="https://formviewswp.com/docs/how-to-user-merge-tags-in-filters/?utm_source=wordpress-plugin-dashboard&utm_medium=wpforms-views-upgrade-page&utm_campaign=wpforms-views-lite-version" target="_blank" class="">Learn more</a>
-						</div>
-					</div>
-				</div>
-
-				<div class="wpforms-views-pro-feature-cont">
-					<div class="wpforms-views-pro-feature">
-					<div class="license">
-							<span class="license-label">Personal</span>
-						</div>
-						<p class="icon"><i class="fa fa-search fa-2x"> </i></p>
-						<h5 class="feature-name">Search Widget</h5>
-						<p class="feature-desc">Allow users to search view entries using any form fields in your search form.</p>
-					</div>
-
-					<div class="actions">
-						<div class="action-button">
-							<a href="https://demo.formviewswp.com/?utm_source=wordpress-plugin-dashboard&utm_medium=wpforms-views-upgrade-page&utm_campaign=wpforms-views-lite-version" target="_blank" class="">Learn more</a>
-						</div>
-					</div>
-				</div>
-
-
-				<div class="wpforms-views-pro-feature-cont">
-					<div class="wpforms-views-pro-feature">
-					<div class="license">
-							<span class="license-label">Personal</span>
-						</div>
-						<p class="icon"><i class="fa fa-sort fa-2x"> </i></p>
-						<h5 class="feature-name">Advance Sorting</h5>
-						<p class="feature-desc">Sort form entries by fields values in ascending or descending order</p>
-					</div>
-
-					<div class="actions">
-						<div class="action-button">
-							<a href="https://formviewswp.com/docs/sort-results-by-field-value/?utm_source=wordpress-plugin-dashboard&utm_medium=wpforms-views-upgrade-page&utm_campaign=wpforms-views-lite-version" target="_blank" class="">Learn more</a>
-						</div>
-					</div>
-				</div>
-
-								<div class="wpforms-views-pro-feature-cont">
-					<div class="wpforms-views-pro-feature">
-					<div class="license">
-							<span class="license-label">Personal</span>
-						</div>
-						<p class="icon"><i class="fa fa-html5 fa-2x"> </i></p>
-						<h5 class="feature-name">Custom Designs</h5>
-						<p class="feature-desc"> Apply ready-made themes with a single click. Customize table styles (borders, colors, headers, hover effects) without writing any CSS.</p>
-
-					<div class="actions">
-						<div class="action-button">
-							<a href="https://formviewswp.com/docs/how-to-design-style-your-wpforms-view/?utm_source=wordpress-plugin-dashboard&utm_medium=wpforms-views-upgrade-page&utm_campaign=wpforms-views-lite-version" target="_blank" class="">Learn more</a>
-						</div>
-					</div>
-				</div>
-								</div>
-
-				<div class="wpforms-views-pro-feature-cont">
-					<div class="wpforms-views-pro-feature">
-					<div class="license">
-							<span class="license-label">Personal</span>
-						</div>
-						<p class="icon"><i class="fa fa-html5 fa-2x"> </i></p>
-						<h5 class="feature-name">Custom HTML</h5>
-						<p class="feature-desc">Display custom HTML data anywhere in view. Show it before/after the table or in table-cells.</p>
-					</div>
-
-					<div class="actions">
-						<div class="action-button">
-							<a href="https://formviewswp.com/docs/how-to-use-wpforms-smart-tags-in-custom-html-field/?utm_source=wordpress-plugin-dashboard&utm_medium=wpforms-views-upgrade-page&utm_campaign=wpforms-views-lite-version" target="_blank" class="">Learn more</a>
-						</div>
-					</div>
-				</div>
-
-
+				<?php endforeach; ?>
 			</div>
-			<a class="wpforms-views-upsell" href="https://formviewswp.com/pricing/?utm_source=wordpress-plugin-dashboard&utm_medium=wpforms-views-upgrade-page&utm_campaign=wpforms-views-lite-version"> Buy Views for WPForms Pro</a>
-		</div>
 
+			<section class="wpfv-pro-finder">
+				<h2><?php esc_html_e( 'Find the plan you need', 'views-for-wpforms-lite' ); ?></h2>
+				<p><?php esc_html_e( 'Tick the features you want. We will point you to the smallest plan that has them all.', 'views-for-wpforms-lite' ); ?></p>
+				<div>
+				<table>
+					<thead>
+						<tr>
+							<th scope="col"><?php esc_html_e( 'Feature', 'views-for-wpforms-lite' ); ?></th>
+							<?php foreach ( $plans as $level => $plan ) : ?>
+								<th scope="col" data-plan="<?php echo esc_attr( $level ); ?>"><?php echo esc_html( $plan ); ?></th>
+							<?php endforeach; ?>
+						</tr>
+					</thead>
+					<tbody>
+						<?php foreach ( $this->get_features() as $feature ) : ?>
+							<tr>
+								<th scope="row">
+									<label><input type="checkbox" value="<?php echo esc_attr( $feature[1] ); ?>" autocomplete="off"> <?php echo esc_html( $feature[0] ); ?></label>
+									<?php if ( ! empty( $feature[3] ) ) : ?>
+										<span class="wpfv-pro-new"><?php esc_html_e( 'New', 'views-for-wpforms-lite' ); ?></span>
+									<?php endif; ?>
+									<?php /* translators: %s - Feature name. */ ?>
+									<a href="<?php echo esc_url( $this->link( $feature[2], 'finder' ) ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( sprintf( __( 'Learn more about: %s', 'views-for-wpforms-lite' ), $feature[0] ) ); ?>"><?php esc_html_e( 'Learn more', 'views-for-wpforms-lite' ); ?></a>
+								</th>
+								<?php foreach ( $plans as $level => $plan ) : ?>
+									<td data-plan="<?php echo esc_attr( $level ); ?>">
+										<?php if ( $level >= $feature[1] ) : ?>
+											<span class="dashicons dashicons-yes" aria-hidden="true"></span><span class="screen-reader-text"><?php esc_html_e( 'Included', 'views-for-wpforms-lite' ); ?></span>
+										<?php else : ?>
+											<span class="screen-reader-text"><?php esc_html_e( 'Not included', 'views-for-wpforms-lite' ); ?></span>
+										<?php endif; ?>
+									</td>
+								<?php endforeach; ?>
+							</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
+				<div class="wpfv-pro-result">
+					<p aria-live="polite"
+						<?php /* translators: %s - Plan name. */ ?>
+						data-result="<?php esc_attr_e( 'The %s plan has everything you ticked.', 'views-for-wpforms-lite' ); ?>"
+						data-empty="<?php esc_attr_e( 'Not sure yet? The Developer plan has every feature above.', 'views-for-wpforms-lite' ); ?>"><?php esc_html_e( 'Not sure yet? The Developer plan has every feature above.', 'views-for-wpforms-lite' ); ?></p>
+					<?php foreach ( $plans as $level => $plan ) : ?>
+						<a class="wpfv-pro-button" data-plan="<?php echo esc_attr( $level ); ?>" data-name="<?php echo esc_attr( $plan ); ?>" href="<?php echo esc_url( $this->pricing_link( 'finder-' . $level ) ); ?>" target="_blank" rel="noopener"<?php echo 3 === $level ? '' : ' hidden'; ?>>
+							<?php
+							/* translators: %s - Plan name. */
+							echo esc_html( sprintf( __( 'Get the %s plan', 'views-for-wpforms-lite' ), $plan ) );
+							?>
+						</a>
+					<?php endforeach; ?>
+				</div>
+				</div>
+				<p class="wpfv-pro-note">
+					<?php
+					printf(
+						/* translators: %1$s - Charts link, %2$s - Import Entries link. */
+						esc_html__( 'Also need %1$s or %2$s? The All Access Pass has both, plus everything in Developer.', 'views-for-wpforms-lite' ),
+						'<a href="' . esc_url( $this->link( 'https://formviewswp.com/downloads/charts-for-wpforms/', 'all-access' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'charts', 'views-for-wpforms-lite' ) . '</a>',
+						'<a href="' . esc_url( $this->link( 'https://formviewswp.com/downloads/wpforms-import-entries/', 'all-access' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'CSV import', 'views-for-wpforms-lite' ) . '</a>'
+					);
+					?>
+				</p>
+			</section>
 
-		<div style="text-align: center;margin-left:35px;margin-top:35px;">
-		<div style="margin-top:50px"> <h2 style="font-size: 36px;">New Plugin: WPForms Import Entries</h2> </div>
-		<p style="font-size: 16px;">Plugin to Import entries from a CSV to WPForms. Migrate entries from one site to another, fully compatible with WPForms exported csv file.</p>
-		<div style=""><img style="width:800px"src="<?php echo WPFORMS_VIEWS_URL_LITE . '/assets/images/import-entries.jpg'; ?>" ></div>
-		<a style="margin-top:40px;" class="wpforms-views-upsell" href="https://formviewswp.com/downloads/wpforms-import-entries/?utm_source=wordpress-plugin-dashboard&utm_medium=wpforms-views-upgrade-page&utm_campaign=wpforms-views-lite-version"> Buy WPForms Import Entries</a>
+			<div class="wpfv-pro-more">
+				<section>
+					<h2><?php esc_html_e( 'Before you upgrade', 'views-for-wpforms-lite' ); ?></h2>
+					<details open>
+						<summary><?php esc_html_e( 'Will I lose the Views I already made?', 'views-for-wpforms-lite' ); ?></summary>
+						<p><?php esc_html_e( 'No. Pro uses the same Views and shortcodes, so they stay on your pages. Lite is turned off automatically when you activate Pro.', 'views-for-wpforms-lite' ); ?></p>
+					</details>
+					<details>
+						<summary><?php esc_html_e( 'What if it does not work on my site?', 'views-for-wpforms-lite' ); ?></summary>
+						<p><?php esc_html_e( 'If a listed feature does not work and our support cannot fix it within 7 days, we refund your payment in full.', 'views-for-wpforms-lite' ); ?></p>
+					</details>
+					<details>
+						<summary><?php esc_html_e( 'Can I start small and change plan later?', 'views-for-wpforms-lite' ); ?></summary>
+						<p><?php esc_html_e( 'Yes. You can move to a larger plan at any time and pay only the difference.', 'views-for-wpforms-lite' ); ?></p>
+					</details>
+					<p>
+						<a href="<?php echo esc_url( $this->link( 'https://formviewswp.com/contact/', 'question' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Ask us a question', 'views-for-wpforms-lite' ); ?></a>
+					</p>
+				</section>
+				<section>
+					<h2><?php esc_html_e( 'From our customers', 'views-for-wpforms-lite' ); ?></h2>
+					<blockquote>
+						<p>I love this plugin to display WPForms data. Aman has been very quick and nice solving my minor problems with my theme with this plugin.</p>
+						<cite>Carlos Mlima</cite>
+					</blockquote>
+					<blockquote>
+						<p>By far the best customer service I have ever gotten from any plugin. They really go above and beyond to make it work the way you need it to.</p>
+						<cite>Murry Deanna</cite>
+					</blockquote>
+				</section>
+			</div>
 		</div>
 		<?php
 	}

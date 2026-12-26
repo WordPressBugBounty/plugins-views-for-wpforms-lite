@@ -1,431 +1,215 @@
-=== Views for WPForms - Display & Edit WPForms Entries on your site frontend ===
+=== Views for WPForms - Display & Edit WPForms Entries on Frontend ===
 Contributors: aman086, webholics
-Tags: wpforms, database, display entries, table
+Tags: wpforms, wpforms entries, display entries, frontend table, directory
 Requires at least: 5.0
 Requires PHP: 7.4
-Tested up to: 7.1
-Stable tag: 3.4.9.1
+Tested up to: 7.2
+Stable tag: 3.5
 License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Display and Edit WPForms Entries Directly on Your Website with No Coding Knowledge Needed.
+Display, search, filter, and edit WPForms entries on your WordPress frontend. Build tables, directories, and portals with no coding required.
 
 == Description ==
-If you’re using the WPForms plugin to create forms on your WordPress site, then we have some great news for you.
 
-With the Views for WPForms plugin, you can now display and edit form entries on the front end of your site. That’s right, no more logging into the backend to manage your form entries.
+**Views for WPForms** is a no-code WordPress plugin that lets you display, search, filter, sort, and edit WPForms submissions directly on the frontend of your website. Instead of keeping form data locked inside the WordPress admin dashboard, you can turn WPForms entries into live tables, searchable member directories, student rosters, job boards, and client portals using a drag-and-drop View builder.
 
-With our drag & drop view builder, you can easily create table or list views of entries, allow users to edit entries and approve or disapprove entries from the frontend of your site.
+Whether you use the Gutenberg Block Editor, Elementor, or shortcodes, Views for WPForms makes it easy to publish form submissions anywhere on your site and works seamlessly with official WPForms add-ons.
 
-Our plugin is also compatible with all WPForms Forms Add-Ons, so you can add even more features and functionality to your forms.
+**Important Requirement:** You need at least a **WPForms Basic** license (or higher) to use Views for WPForms. The free WPForms Lite plugin only sends email notifications and does not store entries in the WordPress database.
 
-== NOTE: YOU NEED AT LEAST WPFORMS BASIC LICENSE TO USE VIEWS FOR WPFORMS AS WPFORMS LITE VERSION DOESN'T STORE ENTRIES==
-
-**Here is step by step guide to display WPForms Entries anywhere on your site**
+= Video Walkthrough: Display WPForms Entries Anywhere =
 
 [youtube https://www.youtube.com/watch?v=pc2s4sKttJE]
 
-Views for WPForms lets you display WPForms Entries in your site frontend using drag &amp; drop View builder.
-You can create a table view, list view, or datatable ([Pro feature](https://formviewswp.com/?utm_source=wordpress-plugin-repo)).
-The plugin also allows you to add custom content before and after each View, and control the number of entries displayed per page.
+= Live Demos =
 
-== Demo ==
-[Table View](https://demo.formviewswp.com/?utm_source=wordpress-plugin-repo)
-[List View](https://demo.formviewswp.com/user-profiles/?utm_source=wordpress-plugin-repo)
-[DataTable View](https://demo.formviewswp.com/datatable-view/?utm_source=wordpress-plugin-repo)
-[Edit Entry Demo](https://demo.formviewswp.com/try-editing-wpforms-entries/?utm_source=wordpress-plugin-repo)
+* [Table View Demo](https://demo.formviewswp.com/?utm_source=wordpress-plugin-repo)
+* [List View & User Profiles Demo](https://demo.formviewswp.com/user-profiles/?utm_source=wordpress-plugin-repo)
+* [DataTable View with Export Demo](https://demo.formviewswp.com/datatable-view/?utm_source=wordpress-plugin-repo)
+* [Frontend Edit Entry Demo](https://demo.formviewswp.com/try-editing-wpforms-entries/?utm_source=wordpress-plugin-repo)
+* [Calendar View Demo](https://demo.formviewswp.com/views-demos/event-calendar/?utm_source=wordpress-plugin-repo)
+* [Live Filters Demo](https://demo.formviewswp.com/views-demos/live-filters/?utm_source=wordpress-plugin-repo)
+* [Bulk Editing Demo](https://demo.formviewswp.com/views-demos/bulk-editing/?utm_source=wordpress-plugin-repo)
 
-== Top Free Features ==
-* Intuitive user interface!
-* Easy to use - drag and drop view builder!
-* Set any number of form fields to show in View.
-* Set custom labels for table headings.
-* Set table column width.
-* Set total number of entries to show on the page.
-* Add pagination links before or after the table.
-* Display Pagination Information.
-* Display using Shortcode on any page, post or custom post type.
-* Compatible with Elementor. Add Views to any page using Elementor Widgets.
-* Compatible with the new Gutenberg block editor. Add View to your page using the WPForms Views block.
-* Fully supported and regular updates.
+= Popular Use Cases =
 
-Get more features in [Pro version](https://formviewswp.com/pricing/?utm_source=wordpress-plugin-repo)
-* [List View Format](https://formviewswp.com/docs/how-to-create-list-view-of-wpforms-entries/?utm_source=wordpress-plugin-repo)
-* [DataTable View Format](https://formviewswp.com/docs/how-to-create-a-datatable-view-of-wpforms-entries-in-frontend/?utm_source=wordpress-plugin-repo)
-* [Edit Entries from frontend](https://formviewswp.com/how-to-edit-wpforms-entries-from-site-frontend/?utm_source=wordpress-plugin-repo)
-* [25+ Premade Themes and Styler](https://formviewswp.com/docs/how-to-design-style-your-wpforms-view/)
-* [Delete Entries from frontend](https://formviewswp.com/docs/how-to-allow-users-to-delete-wpforms-entries-from-frontend/)
-* [Display only approved Entries](https://formviewswp.com/how-to-display-only-approved-wpforms-entries-using-views-for-wpforms/?utm_source=wordpress-plugin-repo)
-* [Display only User submitted Entries](https://formviewswp.com/how-to-display-only-user-submitted-entries-in-wpforms/?utm_source=wordpress-plugin-repo)
-* [Add Search Form above or at View bottom to filter/search entries by field values](https://formviewswp.com/docs/how-to-configure-the-search-form/)
-* [Display Entry details on Single Page](https://formviewswp.com/docs/how-to-display-entry-details-on-single-page/?utm_source=wordpress-plugin-repo)
-* [Add Custom HTML field &amp; use WPForms Smart Tags inside View](https://formviewswp.com/docs/how-to-use-wpforms-smart-tags-in-custom-html-field/?utm_source=wordpress-plugin-repo)
-* [Filter entries by field values or use Merge Tags](https://formviewswp.com/docs/how-to-filter-wpforms-entries-using-merge-tags/?utm_source=wordpress-plugin-repo)
-* [Sort WPForms Entries via field values](https://formviewswp.com/docs/sort-wpforms-entries-by-field-value/?utm_source=wordpress-plugin-repo)
-* [Display Only starred entries](https://formviewswp.com/how-to-display-wpforms-starred-viewed-entries-on-site-frontend/?utm_source=wordpress-plugin-repo)
-* [Display Only viewed entries](https://formviewswp.com/how-to-display-wpforms-starred-viewed-entries-on-site-frontend/?utm_source=wordpress-plugin-repo)
-[Get WPForms Views PRO!](https://formviewswp.com/pricing?utm_source=wordpress-plugin-repo)
+* **Member & Business Directories:** Display searchable, filterable profiles with custom layouts and Google Maps.
+* **Student & Course Registration Rosters:** Show enrolled participants, filter by course, and let staff approve submissions from the frontend.
+* **Client & User Portals:** Display only logged-in user submissions so customers can view and update their own entries.
+* **Job Boards & Event Listings:** Publish user-submitted listings with single-entry detail pages and moderation controls.
+* **Event, Class & Leave Calendars:** Show entries with dates on a calendar, such as submitted events, class schedules, or approved staff leave.
+* **Frontend Reporting Dashboards:** Display tabular data with calculations, charts, and one-click CSV, Excel, or PDF exports.
 
-== Pro Features ==
-= List & DataTable View Format =
-Display WPForms Entries in a multicolumn layout on your site frontend. Want more features than a regular table? We have you covered. Display data using dataTables including features like responsive layout, print, pdf, CSV download entries options.
+= Free Features =
 
-= Edit WPForms Entries =
-Allow logged-in users to edit their entries from the site frontend using the same form that they used to create an entry. Edit Entry works by prefilling Form fields with entry data. After the user submits Form entry is updated. Administrators can edit all entries. Send a custom notification/email when entry is edited from frontend
+* **Drag-and-Drop View Builder:** Build clean frontend Table Views with an intuitive visual interface—no PHP or SQL required.
+* **Flexible Field Display:** Add any WPForms field (including Repeater fields, Entry ID, Entry Date, and uploaded files as clickable links).
+* **Custom Table Styling:** Set custom column headings and individual table column widths.
+* **Pagination & Controls:** Control the number of entries per page, add pagination links before or after the table, and display pagination counts.
+* **Custom Before & After Content:** Add custom text or HTML above and below your View.
+* **Works Everywhere:** Embed Views on any page, post, or custom post type using the **Gutenberg WPForms Views Block**, **Elementor Widget**, or **Shortcode**.
+* **Unlimited Views:** Create as many Views as you need across your site.
 
-= Inline Edit WPForms Entries =
-Inline Edit Entries without page refresh. The user will never leave the page &amp; can update one field at a time. Best for quick updating of fields displayed in a View.
+= Pro Features =
 
-= Delete WPForms Entries =
-Allow users to delete their submitted entries from the site frontend. Logged-in users can delete their entries and administrators can delete any entry.
+Upgrade to [Views for WPForms Pro](https://formviewswp.com/pricing/?utm_source=wordpress-plugin-repo) to unlock directories, calendars, live filters, frontend editing, approvals, exports, and 25+ styling themes.
 
-= Premade themes & Custom Designs =
-Apply premade Table and List View themes with single click. Select from 25+ premade design templates or create your own custom designs without any css Knowledge.
+**New in Pro:**
 
-= Search WPForms Entries =
-Display Search Form in your View to allow users to filter view data by any field value. Options also include searching by Entry Submission Date or Date Range e.g. Display entries submitted between two dates.
+* **[Calendar View](https://formviewswp.com/docs/how-to-create-calendar-view-of-wpforms-entries/?utm_source=wordpress-plugin-repo):** Display entries as events on a month, week, day, or list calendar, with details in a popup and colors based on a field value.
+* **[Live Filters](https://formviewswp.com/docs/how-to-add-live-filters-to-wpforms-views/?utm_source=wordpress-plugin-repo):** Let visitors narrow entries with checkboxes, radio buttons, dropdowns, range sliders, and star ratings, without reloading the page. Works with Table, List, and DataTable Views.
+* **[Bulk Actions](https://formviewswp.com/docs/how-to-bulk-edit-wpforms-entries-from-frontend/?utm_source=wordpress-plugin-repo):** Let logged-in users select many entries and edit, approve, unapprove, or delete them together from the frontend.
+* **[Magic Links](https://formviewswp.com/docs/wpforms-magic-links-edit-entries-without-login/?utm_source=wordpress-plugin-repo):** Let people edit or delete their own entry from a secure, expiring link sent by email, with no user account or password needed.
 
-= Advanced Filters =
-Set Filters to Filter Entries before displaying on the site frontend by using any Form field value, logged-in user meta, custom dates, etc.
-E.g. Display all entries where the user selected Male as Gender field value while submitting the form.
+**More Pro features:**
 
-= Advance Sorting =
-Sort by any Field value in Ascending or Descending order. Allows you to add multiple sort conditions.
+* **[List & DataTable View Formats](https://formviewswp.com/docs/how-to-create-a-datatable-view-of-wpforms-entries-in-frontend/?utm_source=wordpress-plugin-repo):** Create responsive multi-column List Views or interactive DataTables with built-in Print, PDF, Excel, and CSV download buttons.
+* **[Edit WPForms Entries on Frontend](https://formviewswp.com/how-to-edit-wpforms-entries-from-site-frontend/?utm_source=wordpress-plugin-repo):** Allow logged-in users to edit their own submissions (and admins to edit any entry) using the original WPForms form, with optional email notifications on update.
+* **Ajax Inline Editing:** Update individual fields directly inside a frontend View without reloading the page.
+* **[Delete Entries from Frontend](https://formviewswp.com/docs/how-to-allow-users-to-delete-wpforms-entries-from-frontend/?utm_source=wordpress-plugin-repo):** Let authorized users delete their own entries and admins delete any entry from the frontend.
+* **[25+ Premade Themes & Visual Styler](https://formviewswp.com/docs/how-to-design-style-your-wpforms-view/?utm_source=wordpress-plugin-repo):** Apply professional Table and List designs in one click or customize colors, borders, and typography without CSS.
+* **[Frontend Search Form](https://formviewswp.com/docs/how-to-configure-the-search-form/?utm_source=wordpress-plugin-repo):** Let visitors search and filter entries by any field value, submission date, or date range.
+* **[Advanced Filtering & Merge Tags](https://formviewswp.com/docs/how-to-filter-wpforms-entries-using-merge-tags/?utm_source=wordpress-plugin-repo):** Pre-filter Views using field values, logged-in user meta, or custom dates.
+* **[Advanced Multi-Field Sorting](https://formviewswp.com/docs/sort-wpforms-entries-by-field-value/?utm_source=wordpress-plugin-repo):** Sort entries in ascending or descending order using one or more fields.
+* **[Entry Approval Workflow](https://formviewswp.com/how-to-display-only-approved-wpforms-entries-using-views-for-wpforms/?utm_source=wordpress-plugin-repo):** Moderate submissions by displaying only approved entries, and approve or unapprove entries directly from the frontend.
+* **[Logged-In User Filtering](https://formviewswp.com/how-to-display-only-user-submitted-entries-in-wpforms/?utm_source=wordpress-plugin-repo):** Restrict a View to show only entries submitted by the currently logged-in user.
+* **[Single Entry Detail Pages](https://formviewswp.com/docs/how-to-display-entry-details-on-single-page/?utm_source=wordpress-plugin-repo):** Link each row or card to a dedicated single-entry page showing full submission details.
+* **[Custom HTML & WPForms Smart Tags](https://formviewswp.com/docs/how-to-use-wpforms-smart-tags-in-custom-html-field/?utm_source=wordpress-plugin-repo):** Combine multiple fields and Smart Tags inside custom HTML blocks or Field Value Templates.
+* **Calculations & Display Conditions:** Display sum or average totals in the table footer, conditionally show/hide fields, duplicate entries, and filter by [starred or viewed entries](https://formviewswp.com/how-to-display-wpforms-starred-viewed-entries-on-site-frontend/?utm_source=wordpress-plugin-repo).
+* **Google Maps Integration:** Plot WPForms entries on an interactive Google Map with custom infoboxes above or below your View.
 
-= Entries Approval =
-Display only those entries that are approved by admin from the backend. Approve or Unapprove Entries from site frontend.
+= Official WPForms Add-On Integrations =
 
-= Calculations =
-Display calculations like sum or average of field values in the table footer.
+* **WPForms User Registration Add-on:** Register users, display their frontend profiles with Views for WPForms, and let them update their details using Inline Edit.
+* **WPForms Post Submissions Add-on:** Automatically sync and update associated WordPress posts when users edit entries from the frontend.
+* **WPForms Save and Resume Add-on:** Show or hide partial entries and display Resume links inside your View.
+* **WPForms Geolocation Add-on:** Display entry locations on Google Maps with custom field data.
 
-= Display Conditions =
-Show field in view only if set conditions are matched.
+= Companion WPForms Add-Ons =
 
-= Duplicate Entries =
-Duplicate Entries from your view.
+* **[WPForms Import Entries](https://formviewswp.com/downloads/wpforms-import-entries/?utm_source=wordpress-plugin-repo):** Bulk import entries into WPForms directly from a CSV file.
+* **[Charts for WPForms](https://formviewswp.com/downloads/charts-for-wpforms/?utm_source=wordpress-plugin-repo):** Visualize WPForms submission data in interactive bar, pie, and line charts.
 
-= Customize Field Value =
-Add any content before or field value inside view using Field Value Template.
-
-= Google Maps Add-on =
-Display data on Google Maps above or at bottom of View.
-
-= Custom HTML =
-Add custom HTML within View data. Support WPForms Smart Tags so you can display data by combining multiple field values.
-
-= WPForms User Registration Addon Integration =
-Works perfectly with User Registration Addon. Register new users on site, display their profile data on the frontend using WPForms Views &amp; then allow them to update it using the Inline Edit addon.
-
-= WPForms Post Submissions Addon Integration =
-Update associated posts whenever you update entries from WPForms Views. Allow users to update their posts from the site frontend.
-
-= WPForms Save and Resume =
-Show or hide partial entries within View. Display the Entry Resume link to allow the user to complete partial WPForms entries.
-
-= WPForms Geolocation Add-on =
-Show Google Maps on the page where you have added View. Create a custom infobox with the data from the WPForms fields.
-
-== Other WPForms Add-ons ==
-= WPForms Import Entries =
-[Import Entries to WPForms CSV file](https://formviewswp.com/downloads/wpforms-import-entries/)
-
-= WPForms Charts =
-[Display data from your WPForms entries in beautiful charts ](https://formviewswp.com/downloads/charts-for-wpforms/)
+[Get Views for WPForms Pro](https://formviewswp.com/pricing/?utm_source=wordpress-plugin-repo)
 
 == Installation ==
-To install Views for WPForms, follow these steps:
 
-* Download and unzip the plugin
-* Upload the entire views-for-wpforms-lite/ directory to the /wp-content/plugins/ directory
-* Activate the plugin through the Plugins menu in WordPress
+1. Go to **Plugins > Add New** in your WordPress dashboard, search for **Views for WPForms**, and click **Install Now** (or upload the `views-for-wpforms-lite` folder to `/wp-content/plugins/`).
+2. Activate the plugin through the **Plugins** menu in WordPress.
+3. Navigate to **WPForms Views > Add New** in the admin sidebar, select your WPForms form, and drag and drop the fields you want to display.
+4. Save your View and embed it on any page using the **WPForms Views** Gutenberg block, Elementor widget, or shortcode.
 
 == Frequently Asked Questions ==
-= Does this plugin work with WPForms Lite version? =
-No, you will need at least WPForms basic license to use this plugin because the WPForms Lite version doesn't store submitted form data.
 
-= How to Display Form Entries on your site from WPForm =
-* Download and unzip the plugin
-* Upload the entire views-for-wpforms-lite/ directory to the /wp-content/plugins/ directory.
-* Activate the plugin through the Plugins menu in WordPress.
-* Create a New View from the Views menu in the admin sidebar.
-* Save the View &amp; copy the shortcode.
-* Use the shortcode to show it on the page.
+= Does Views for WPForms work with WPForms Lite? =
+No. You need at least a WPForms Basic license (or higher) because WPForms Lite does not store form submissions in the WordPress database.
 
-= From which WPForm Fields I can display data in my view? =
-You can display data for any valid WPForm Field.
-= Can a User Edit Entries from the site frontend? =
-Yes, users can edit entries from the site frontend. You can set Access permission for user role who can edit entries from frontend.
+= Is Views for WPForms an alternative to GravityView for WPForms users? =
+Yes. GravityView only works with Gravity Forms, whereas Views for WPForms is built specifically for WPForms. It provides equivalent frontend Table, List, DataTables, Maps, Search, Approval, and Frontend Editing features directly for your WPForms entries without needing to switch form builders.
 
-= Can I Display only Logged-in user Entries in a View? =
-Yes, you can display only logged-in user entries in a view.
+= Which WPForms fields can I display in a View? =
+You can display data from any standard or pro WPForms field, including Repeater fields, File Uploads (displayed as clickable links or images), Entry ID, and Entry Date.
 
-= Can I use  Premade Themes? =
-Yes, you can select from 25+ premade table and list styling themes in pro version.
+= Can users edit their own WPForms entries from the frontend? =
+Yes. In the Pro version, you can allow logged-in users to edit their own submissions (and administrators to edit all entries) from the frontend with role-based access permissions and optional Ajax Inline Editing.
 
-= Can I use Custom CSS with Premade Themes? =
-Yes, you can display only logged-in user entries in a view in pro version.
+= Can users edit their entry without logging in? =
+Yes. With Magic Links in the Pro version, people receive a secure link by email that opens your form filled with their entry. Each link works for one entry only and expires after the time you choose.
 
-= Can I Display repeater fields values in a View? =
-Yes, repeater fields are supported and values are displayed in a nicely formatted blocks in View.
+= Can I show WPForms entries on a calendar? =
+Yes. If your form has a date field, the Calendar View in the Pro version displays entries as events on a month, week, day, or list calendar.
 
-= Can a user print entries from frontend?
-Yes, you can add a print button available in DataTable View to allow users to print WPForms entries.
+= Can visitors filter entries without reloading the page? =
+Yes. Live Filters in the Pro version adds checkboxes, dropdowns, range sliders, and star ratings beside your entries, and the results update as visitors change them.
 
-= Can a user download entries from frontend?
-Yes, you can add CSV or PDF button available in DataTable View to allow users to download WPForms entries.
+= Can I edit, approve, or delete many entries at once? =
+Yes. With Bulk Actions in the Pro version, logged-in users can select several entries in a View and process them together. Users only see the actions they have permission for.
 
-= How do I display the view on my site frontend? =
-You can insert the shortcode to any page on the site to display the view.
+= Can I display only logged-in user entries in a View? =
+Yes. The Pro version includes a logged-in user filter so each user only sees the entries they submitted—ideal for client portals, student dashboards, and member profiles.
 
-= Is there any restriction on how many views I can create? =
-No, you can create as many Views as you like &amp; use it anywhere on your site using a shortcode or a block.
+= Can I use premade themes and custom CSS? =
+Yes. The Pro version includes 25+ premade Table and List styling themes plus a visual Design & Styling panel. You can also add your own custom CSS to further match your WordPress theme.
 
+= Can visitors print or download WPForms entries from the frontend? =
+Yes. Using the DataTable View in the Pro version, you can enable frontend buttons that allow users to print entries or export them to CSV, Excel, or PDF.
+
+= Does Views for WPForms support Repeater fields? =
+Yes. WPForms Repeater fields are supported and automatically displayed in cleanly formatted blocks inside your View.
+
+= How do I display a View on my website frontend? =
+You can embed any View on a page, post, or custom post type using the WPForms Views Gutenberg block, the Elementor widget, or the View shortcode.
+
+= Is there a limit on how many Views I can create? =
+No. You can create unlimited Views and display them anywhere on your site.
 
 == Screenshots ==
 
-1. View Drag &amp; Drop Builder.
-2. Settings for each column field.
-3. Submissions shown in frontend.
+1. Drag-and-drop View Builder for WPForms entries.
+2. Field settings with a custom column heading.
+3. WPForms entries in a table on the frontend, with pagination.
+4. Calendar View of event entries (Pro).
+5. Live Filters beside rental listings (Pro).
+6. DataTable with Copy, CSV, Excel, PDF, and Print buttons (Pro).
 
 == Changelog ==
-3.4.9.1 (2 November 2026)
-Enhancement: Added new logo.
 
-3.4.9 (22 August 2026)
-Fix: Fixed the embed icon overflowing outside the button container.
+For the complete version history, visit the [Views for WPForms Changelog](https://formviewswp.com/changelog/?utm_source=wordpress-plugin-repo).
 
-3.4.7 (8th May 2026)
-Security: tightened WPForms Views Lite permissions so only admins can create/manage view posts, and sanitized frontend view sorting to prevent authenticated SQL injection.
+= 3.5 (26 December 2026) =
+* New: Added information about the Calendar View, Live Filters, Bulk Actions, and Magic Links available in Pro.
+* Enhancement: Redesigned the Get Pro page with screenshots, live demos, and a plan finder.
+* Fix: Entries marked as spam by WPForms are no longer displayed in Views sorted by a form field.
 
-3.4.6 (11th March 2026)
-New: Added information about design themes
+= 3.4.9.1 (2 November 2026) =
+* Enhancement: Added new plugin logo.
 
-3.4.5 (9th Feb 2026)
-Fix: Removed global styles from grid css library
+= 3.4.9 (22 August 2026) =
+* Fix: Resolved embed icon overflowing outside the button container.
 
-3.4.4 (30th Jan 2026)
-Fix: Fixed php warning on undefined variable
-New: Added icons to the setting sidebar
+= 3.4.7 (8 May 2026) =
+* Security: Tightened permissions so only administrators can create or manage View posts, and sanitized frontend View sorting to prevent authenticated SQL injection.
 
-3.4.3 (8th Jan 2026)
-Fix: Resolved issue with displaying Radio field values in View.
+= 3.4.6 (11 March 2026) =
+* New: Added information about premade design themes.
 
-3.4.2.1 (6th Dec 2025)
-Added: Compatibility with WordPress 6.9
+= 3.4.5 (9 February 2026) =
+* Fix: Removed global styles from the grid CSS library to prevent theme conflicts.
 
-3.4.2 (28th Nov 2025)
-Fixed an issue where the custom "No records found" message was not displaying as configured in the View settings.
+= 3.4.4 (30 January 2026) =
+* New: Added icons to the settings sidebar.
+* Fix: Resolved PHP warning on undefined variable.
 
-3.4.1 (3rd November 2025)
-Minor optimizations
+= 3.4.3 (8 January 2026) =
+* Fix: Resolved issue with displaying Radio field values in Views.
 
-3.4 (7th August 2025)
-Added info about new WPForms services we provide.
+= 3.4.2.1 (6 December 2025) =
+* Added: Compatibility with WordPress 6.9.
 
-3.3.9 (28th June 2025)
-Added info about customizing field value output template available in pro version.
+= 3.4.2 (28 November 2025) =
+* Fix: Resolved issue where the custom "No records found" message was not displaying as configured.
 
-3.3.8 (2nd May 2025)
-Fix: Resolved an issue where column widths were not being applied correctly in tables.
-Fix: Image width setting was not applying correctly.
-Fix: Uploaded files can be now displayed as clickable links.
+= 3.4.1 (3 November 2025) =
+* Tweak: Minor performance optimizations.
 
-3.3.7 (28th April 2025)
-Fix: Resolved an issue where sorting by form fields was not working.
+= 3.4 (7 August 2025) =
+* New: Added information about WPForms custom services.
 
-3.3.6 (8th April 2025)
-Fix: Resolved an issue where selecting a View in one View Block would update all View Blocks on the page in the Gutenberg editor.
+= 3.3.9 (28 June 2025) =
+* New: Added information about Field Value Output Templates available in Pro.
 
-3.3.5 (6th Jan 2025)
-New: Added Edit Form and View Entries in the View Settings
-Fix: Fixed View styling if no Form is selected.
+= 3.3.8 (2 May 2025) =
+* Fix: Resolved table column widths and image width settings not applying properly.
+* Fix: Uploaded files now display as clickable links.
 
-3.3.4 (23rd Nov 2024)
-New: Entry Date field is now available in free version.
+= 3.3.7 (28 April 2025) =
+* Fix: Resolved issue where sorting by form fields was not working.
 
-3.3.3 (20th Nov 2024)
-Fix: Fixed an issue when deleting a Field from View can cause white screen if Field settings are opened.
-
-3.3.2 (22nd Oct 2024)
-Fix: Resolved an issue where the View Settings tab became unclickable after selecting a field in the Editing view.
-Update: Upgraded WordPress scripts and React libraries to the latest versions.
-
-3.3.1 (9th Aug 2024)
-Fix: Fixed Help menu not working.
-Tweak: Added notice if WPForms Pro is not installed.
-
-3.3 (24th July 2024)
-New: Added support to WPForms Repeater field. Repeater fields are displayed in nicely formatted blocks in View.
-
-3.2.7 (8th June 2024)
-New: Changing the View Source will keep the Before and After Entry List Fields in View.
-Fix: If there are notices in dashboard View Editor was pushed down making it hard to add fields.
-
-3.2.7 (18th May 2024)
-Tweak: Bug Fixes.
-
-3.2.6 (23rd April 2024)
-New: Added a new setting to set table column width.
-Tweak: Changed pagination widget css class from "pagination" to "views-pagination" to remove possible theme css conflicts.
-
-3.2.5 (4th April 2024)
-Fix: Fixed error when using single or double quotes in View Title.
-
-3.2.4 (12th Feb 2024)
-New: Added information about new plugin WPForms Import Entries. Allows you to import WPForms entries from CSV file.
-
-3.2.3 (11th January 2024)
-Fix: Added authorization checks on creating new views.
-Fix: Added authorization checks on saving views.
-
-3.2.2 (20th December 2023)
-Fix: Fixed formatting for copy shortcode popup.
-Fix: Fixed php deprecated warning.
-
-3.2.1 (7th December 2023)
-New: Added "No records found" message if there are no records available in view.
-
-3.2 (16th October 2023)
-New: Added Clear All fields button.
-New: Added option to add new fields after any field within view.
-New: UI/UX optimizations.
-
-3.1.2 (23rd September 2023)
-New: Added WPForms Views Gutenberg Block.
-Fix: Removed Add New option from the side menu.
-
-3.1.1 (12th July 2023)
-Fix: Fixed PHP warning in Elementor.
-
-3.1 (12th June 2023)
-New: Added WPForms Views Elementor Widget.
-
-3.0 (8th May 2023)
-New: New better and fast View Builder!!!.
-
-2.8.6 (17th April 2023)
-Fix: Fix css issue on admin pages.
-New: Added Google Maps & Delete Entries Addon information to upgrade page list.
-
-2.8.5 (22nd March 2023)
-Fix: Php warning on admin pages.
-
-2.8.4 (21st Feb 2023)
-Fix: Compatibility fixes for WPForms v1.8+.
-
-2.8.3 (18th Jan 2023)
-New: Added Help page.
-
-2.8.2 (24th Dec 2022)
-Fix: Updated upgrade links.
-
-2.8.1 (30th Nov 2022)
-New: Updated Field settings modal UI.
-
-2.8 (14th Nov 2022)
-New: Partial Entries created by WPForms Save and Resume addon will not be shown in view.
-Fix: Multiple files uploaded from the WPForms Upload field will display correctly.
-
-2.7.4 (12th Oct 2022)
-Tweak: Field Setting model cleaned up.
-
-2.7.3.1 (22nd Aug 2022)
-Fix: Code Improvements.
-
-2.7.3 (28th May 2022)
-Fix: PHP warning for missing field labels.
-
-2.7.2 (16th May 2022)
-Tweak: Updated WordPress compatible version.
-Fix: Made pagination text translatable.
-
-2.7.1 (6th April 2022)
-Fix: Sanitized pagination variable in query string.
-
-2.7 (24th Jan 2022)
-Tweaks: Added more info on features available in the pro license.
-
-2.6.9 (8th Dec 2021)
-Tweaks: UI/UX improvements on Add new field modal &amp; View layout in admin.
-
-2.6.8 (30th Nov 2021)
-Fix: WPForms Checkbox &amp; Select fields will display values separated by comma in views.
-
-2.6.7 (18th Nov 2021)
-Fix: Fixed PHP warning in view if field is deleted from WPForms Form.
-
-2.6.6 (7th Nov 2021)
-New: Moved Settings icon to the left side after label.
-New: Custom Label input box will only display if Use Custom label checkbox is checked.
-
-2.6.5 (1st Nov 2021)
-New: Rows can now be reordered in view builder.
-
-2.6.4 (17th Sep 2021)
-New: Updated information about pro features.
-
-2.6.3 (29th Aug 2021)
-Fix: Textarea field not displaying new text lines.
-
-2.6.2 (29th July 2021)
-Fix: Views columns displaying on other post types.
-
-2.6.1 (2nd July 2021)
-Fix: Sequence number not working correctly if there are multiple views on the page.
-
-2.6 (28th May 2021)
-Fix: UI/UX improvements.
-
-2.5 (14th May 2021)
-New: Added Sequence Number field.
-Fix: Pagination info was incorrectly displaying 0 on the first page.
-Fix: Entry ID field was not displaying in the field list when View Source was changed.
-
-2.4.2 (19th April 2021)
-New: Added Entry ID field.
-
-2.4.1 (6th April 2021)
-Fix: Add Field Popup will now have to scroll if there are too many fields in the form.
-
-2.4 (13th March 2021)
-Fix: Updated field selection model to display field types.
-
-2.3 (25th Feb 2021)
-Fix: PHP Warnings in View.
-
-2.2 (28th Jan 2021)
-Fix: UI Tweaks to View settings design.
-
-2.1 (23rd Jan 2021)
-Fix: Error when selecting new View Source.
-
-2.0 (7th Jan 2021)
-Fix: When adding Rows you will be asked for row layout selection first.
-Fix: Minor design fixes
-
-1.7 (4 Dec 2020)
-Fix: Fields Popup in View is not scrollable if there are too many fields in the WPForms Form.
-
-1.6 (10 Nov 2020)
-Fix: Uploaded files from WPForms Form will display as links in View if files are not images.
-
-1.5 (26th Oct 2020)
-Fixed: Table will be scrollable if there are too many columns in the WPForms View
-
-1.4 (16 Oct 2020)
-Fix: Fixed issue with pagination
-
-1.3 (23 Sep 2020)
-Fix: Minor design fixes
-
-1.2 (14 Sep 2020)
-Fix: Uploaded file links will now display correctly
-
-1.1 (4th Sep 2020)
-New: Added filter wpforms-views-field-value to filter saved WPForms field value before displaying in the view
-
-1.0 (25th Aug 2020)
-Initial launch
+= 3.3.6 (8 April 2025) =
+* Fix: Resolved Gutenberg bug where selecting a View in one block updated all View blocks on the page.
 
 == Upgrade Notice ==
-1.0
-Initial launch
+
+= 3.5 =
+Entries marked as spam by WPForms are no longer displayed in Views sorted by a form field.

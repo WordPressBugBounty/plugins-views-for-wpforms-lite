@@ -96,8 +96,9 @@ function wpforms_views_get_submissions( $args ) {
                               LEFT JOIN {$entry_fields_table} f ON e.entry_id = f.entry_id
                               WHERE e.form_id = %d
                               AND e.status != %s
+                              AND e.status != %s
                               AND e.status != %s";
-				$sql_params = array( $form_id, 'trash', 'partial' );
+				$sql_params = array( $form_id, 'trash', 'spam', 'partial' );
 
 				if ( ! empty( $entry_id ) ) {
 					$sql_query   .= ' AND e.entry_id = %d';
@@ -119,8 +120,9 @@ function wpforms_views_get_submissions( $args ) {
                                LEFT JOIN {$entry_fields_table} f ON e.entry_id = f.entry_id
                                WHERE e.form_id = %d
                                AND e.status != %s
+                               AND e.status != %s
                                AND e.status != %s";
-				$count_params = array( $form_id, 'trash', 'partial' );
+				$count_params = array( $form_id, 'trash', 'spam', 'partial' );
 
 				if ( ! empty( $entry_id ) ) {
 					$count_query   .= ' AND e.entry_id = %d';
