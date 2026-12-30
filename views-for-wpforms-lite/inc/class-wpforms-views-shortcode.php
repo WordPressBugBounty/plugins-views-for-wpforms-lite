@@ -84,7 +84,7 @@ class WPForms_Views_Shortcode {
 
 		// pagination
 		if ( ! empty( $_GET['pagenum'] ) && ! empty( $_GET['view_id'] ) && ( $this->view_id === $_GET['view_id'] ) ) {
-			$page_no        = sanitize_text_field( $_GET['pagenum'] );
+			$page_no        = max( 1, (int) $_GET['pagenum'] );
 			$offset         = $per_page * ( $page_no - 1 );
 			$args['offset'] = $offset;
 			$this->seq_no   = $offset + 1;
@@ -403,7 +403,7 @@ class WPForms_Views_Shortcode {
 	}
 
 	function get_pagination_info( $view_settings ) {
-		$page_no       = empty( $_GET['pagenum'] ) ? 1 : sanitize_text_field( $_GET['pagenum'] );
+		$page_no       = empty( $_GET['pagenum'] ) ? 1 : max( 1, (int) $_GET['pagenum'] );
 		$entries_count = $this->submissions_count;
 		if ( $entries_count <= 0 ) {
 			return;

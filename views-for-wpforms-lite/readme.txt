@@ -4,7 +4,7 @@ Tags: wpforms, wpforms entries, display entries, frontend table, directory
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 3.5
+Stable tag: 3.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -157,6 +157,10 @@ No. You can create unlimited Views and display them anywhere on your site.
 
 For the complete version history, visit the [Views for WPForms Changelog](https://formviewswp.com/changelog/?utm_source=wordpress-plugin-repo).
 
+= 3.5.1 (29 December 2026) =
+* Security: Fixed a reflected cross-site scripting (XSS) vulnerability in the View pagination links.
+* Fix: Resolved a fatal error on PHP 8 when the page number in the URL is not a number.
+
 = 3.5 (26 December 2026) =
 * New: Added information about the Calendar View, Live Filters, Bulk Actions, and Magic Links available in Pro.
 * Enhancement: Redesigned the Get Pro page with screenshots, live demos, and a plan finder.
@@ -210,6 +214,9 @@ For the complete version history, visit the [Views for WPForms Changelog](https:
 * Fix: Resolved Gutenberg bug where selecting a View in one block updated all View blocks on the page.
 
 == Upgrade Notice ==
+
+= 3.5.1 =
+Security release: fixes a reflected cross-site scripting (XSS) vulnerability in the View pagination links. Please update.
 
 = 3.5 =
 Entries marked as spam by WPForms are no longer displayed in Views sorted by a form field.

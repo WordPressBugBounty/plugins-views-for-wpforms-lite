@@ -133,6 +133,10 @@ class WPForms_View_Paginator{
         */
 	public function page_links($path='?',$ext=null)
 	{
+	    // The path is built from the request URI, so escape it before it is used in the links below.
+	    $path = esc_url( $path );
+	    $ext  = esc_attr( (string) $ext );
+
 	    $adjacents = "2";
 	    $prev = $this->_page - 1;
 	    $next = $this->_page + 1;
